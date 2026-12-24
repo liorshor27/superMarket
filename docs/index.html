@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>סל קניות – מעקב הוצאות בסופר</title>
+<meta name="description" content="רישום הוצאות בסופר והשוואת מחירים בין סופרים">
+<meta name="theme-color" content="#4a1f55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="סל קניות">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1 id="title">רישום קנייה</h1><button id="menuBtn" class="plain" type="button">גיבוי</button></header>
+
+<main>
+  <section id="view-add">
+    <form id="form" novalidate autocomplete="off">
+      <div class="field">
+        <label for="store">סופר</label>
+        <input id="store" maxlength="40" placeholder="שם הסופר" enterkeyhint="next">
+        <div id="storeChips" class="chips"></div>
+        <p class="error" id="storeErr"></p>
+      </div>
+      <div class="field">
+        <label for="item">פריט</label>
+        <input id="item" maxlength="60" placeholder="למשל: חלב 3% ליטר" enterkeyhint="next">
+        <div id="itemChips" class="chips"></div>
+        <p class="error" id="itemErr"></p>
+      </div>
+      <div class="row">
+        <div class="field grow">
+          <label for="price">מחיר ליחידה (₪)</label>
+          <input id="price" inputmode="decimal" placeholder="0.00" dir="ltr" enterkeyhint="done">
+        </div>
+        <div class="field">
+          <span class="label" id="qtyLabel">כמות</span>
+          <div class="stepper" role="group" aria-labelledby="qtyLabel">
+            <button type="button" id="less" aria-label="פחות">−</button>
+            <output id="qty">1</output>
+            <button type="button" id="more" aria-label="עוד">+</button>
+          </div>
+        </div>
+      </div>
+      <p class="error" id="priceErr"></p>
+      <p id="hint" class="hint" hidden></p>
+      <div class="field">
+        <label for="date">תאריך</label>
+        <input id="date" type="date">
+        <p class="error" id="dateErr"></p>
+      </div>
+      <button class="primary" id="save">שמירה</button>
+      <div class="row" id="editActions" hidden>
+        <button type="button" class="secondary" id="cancel">ביטול עריכה</button>
+        <button type="button" class="secondary danger" id="del">מחיקה</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="view-list" hidden>
+    <div class="month">
+      <button type="button" class="plain" id="prev" aria-label="החודש הקודם">›</button>
+      <h2 id="monthName"></h2>
+      <button type="button" class="plain" id="next" aria-label="החודש הבא">‹</button>
+    </div>
+    <div id="summary"></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="view-compare" hidden><div id="compare"></div></section>
+</main>
+
+<nav aria-label="ניווט ראשי">
+  <button type="button" data-view="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>רישום</button>
+  <button type="button" data-view="list"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>הוצאות</button>
+  <button type="button" data-view="compare"><svg viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg>השוואה</button>
+</nav>
+
+<dialog id="menu" aria-labelledby="menuTitle">
+  <h2 id="menuTitle">גיבוי ושחזור</h2>
+  <p>הנתונים נשמרים רק בטלפון הזה. כדאי לשמור קובץ גיבוי מדי פעם, ובמעבר לטלפון חדש.</p>
+  <button type="button" class="primary" id="export">שמירת קובץ גיבוי</button>
+  <button type="button" class="secondary" id="import">שחזור מקובץ</button>
+  <button type="button" class="plain" id="closeMenu">סגירה</button>
+  <input type="file" id="file" hidden>
+</dialog>
+<div id="toast" role="status" hidden><span></span><button type="button"></button></div>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
